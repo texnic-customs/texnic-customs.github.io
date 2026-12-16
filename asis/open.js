@@ -4,7 +4,7 @@ function destinations(query) {
   const match = /^\?track=([1-9]\d{0,9})(?:&album=([1-9]\d{0,9}))?$/.exec(query);
   if (!match || match[0] !== query) return null;
   const [, track, album] = match;
-  if (Number(track) > 9000000000 || (album && Number(album) > 900000000 && album !== '9000000000')) return null;
+  if (Number(track) > 9000000000 || Number(album) > 900000000) return null;
   const target = 'track/' + track + (album ? '?album=' + album : '');
   const fallback = 'https://music.yandex.ru/' + (album ? 'album/' + album + '/' : '') + 'track/' + track;
   return {
