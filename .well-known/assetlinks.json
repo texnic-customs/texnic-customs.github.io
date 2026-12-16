@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ru.texnic.music",
+      "sha256_cert_fingerprints": [
+        "EC:A3:FB:3D:01:0F:43:6D:0C:C1:5D:56:5C:10:FD:47:09:7F:B2:F4:C9:F9:42:2B:E7:1F:A6:C0:73:14:21:69"
+      ]
+    }
+  }
+]

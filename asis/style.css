@@ -1,0 +1,20 @@
+* { box-sizing: border-box }
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center;
+  font: 16px/1.45 system-ui, sans-serif; text-align: center; color: #fff;
+  background: radial-gradient(ellipse at 50% 12%,#59173355,transparent 58%), #09080b;
+}
+main { width: min(91%, 410px); padding: 32px 12px }
+.brand { display: flex; align-items: center; justify-content: center; gap: 7px; color: #ff3488;
+  font: italic 950 36px/1 system-ui,sans-serif; letter-spacing: -.05em; margin-bottom: 24px }
+h1 { margin: 0; font-size: clamp(29px,7vw,38px); line-height: 1.1; font-weight: 850; letter-spacing: -.04em }
+p { color: #c6c1ca; min-height: 3em; margin: 16px auto 28px; max-width: 32ch; text-wrap: balance }
+a { color: inherit; text-decoration: none }
+.button { display: flex; justify-content: center; align-items: center; gap: 9px; min-height: 56px;
+  padding: 12px; font-size: 17px; font-weight: 730; border-radius: 30px; margin-top: 12px }
+.primary { background: #ff3488; color:#130710 }
+.secondary { background: #262329 }
+.button:hover { filter: brightness(1.13) }
+.info { display: inline-block; margin-top: 24px; padding: 10px 20px; font-size: 14px; color: #bdb7c2 }
+.info:hover { color: white; text-decoration: underline }
+a:focus-visible { outline: 3px solid white; outline-offset: 4px }
