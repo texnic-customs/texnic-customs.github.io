@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030305">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ASIS">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; frame-src https://music.yandex.ru; base-uri 'none'; form-action 'none'">
+<meta name="description" content="ASIS для iPhone. Слушайте личную коллекцию, добавляйте тексты песен и открывайте треки по ссылкам.">
+<title>ASIS · Моя музыка</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<audio id="audio" preload="metadata" playsinline></audio>
+<input id="files" type="file" accept="audio/*,.mp3,.flac,.wav,.aac,.m4a,.opus,.ogg,.aiff" multiple hidden>
+<header>
+<button id="brand" aria-label="На главную"><img src="mark.svg" alt="" width="44" height="44">ASIS</button>
+<span id="status"></span>
+<button id="info" class="icon" data-icon="info" aria-label="О приложении"></button>
+</header>
+<main>
+<section id="home">
+<div id="intro">
+<div class="art"><canvas width="760" height="760" id="ribbons"></canvas><img src="mark.svg" alt="" width="192" height="192"></div>
+<h1>Моя музыка</h1>
+<p>Добавьте свои песни из «Файлов».<br>Они останутся на этом устройстве.</p>
+<button class="primary" data-add data-icon="plus">Добавить музыку</button>
+<button class="secondary" data-view="search" data-icon="link">Открыть по ссылке</button>
+</div>
+<div id="deck" hidden>
+<div id="visual">
+<button id="art" class="art" aria-label="Следующий трек свайпом, текст по нажатию"><img id="cover" alt="" src="mark.svg"></button>
+<div id="words" hidden></div>
+</div>
+<div id="transport">
+<div id="caption"><div><h1 id="title" dir="auto"></h1><p id="artist" dir="auto"></p></div>
+<button id="favorite" class="icon" data-icon="heart" aria-label="Мне нравится"></button>
+<button id="more" class="icon" data-icon="more" aria-label="Меню трека"></button></div>
+<div id="line"><canvas width="750" height="70" id="seekline"></canvas><input id="seek" type="range" min="0" max="1" step="0.05" value="0" aria-label="Перемотка"></div>
+<div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+<div id="controls">
+<button class="icon" data-icon="shuffle" id="shuffle" aria-label="Перемешать"></button>
+<button class="icon" data-icon="prev" id="prev" aria-label="Предыдущий"></button>
+<button class="icon" id="play" data-icon="play" aria-label="Воспроизвести"></button>
+<button class="icon" data-icon="next" id="next" aria-label="Следующий"></button>
+<button class="icon" data-icon="repeat" id="repeat" aria-label="Повтор"></button>
+</div>
+<div id="sub"><button data-icon="text" id="lyrics">Текст</button><button data-icon="queue" data-view="library">Очередь</button></div>
+</div>
+</div>
+</section>
+<section id="search" hidden>
+<h1>Поиск</h1>
+<label class="field"><span data-icon="search"></span><input id="query" type="search" placeholder="Трек, исполнитель или ссылка" maxlength="2400" autocomplete="off"></label>
+<div id="matches" class="list"></div>
+<div id="sources">
+<h2>Яндекс Музыка</h2>
+<p id="sourceHint">Вставьте ссылку на трек из ASIS или Яндекс Музыки в строку поиска.</p>
+<button id="embed" class="primary" data-icon="play" hidden>Открыть плеер Яндекса</button>
+<div id="widget"></div>
+<a id="external" class="secondary" data-icon="external" href="https://music.yandex.ru/" target="_blank" rel="noopener noreferrer">Открыть Яндекс Музыку</a>
+<a id="soundcloud" class="secondary" data-icon="external" href="https://soundcloud.com/" target="_blank" rel="noopener noreferrer">Открыть SoundCloud</a>
+</div>
+</section>
+<section id="library" hidden>
+<div class="heading"><h1>Коллекция</h1><button class="icon" data-icon="plus" data-add aria-label="Добавить музыку"></button></div>
+<div class="chips"><button id="all" aria-pressed="true">Все</button><button data-icon="heart" id="liked">Мне нравится</button></div>
+<div id="tracks" class="list"></div>
+<button id="top" class="icon" data-icon="up" aria-label="Наверх" hidden></button>
+</section>
+</main>
+<footer>
+<button id="mini" hidden><span data-icon="sound"></span><span id="miniTitle"></span><span data-icon="up"></span></button>
+<nav>
+<button data-view="home" data-icon="home">Главная</button>
+<button data-view="search" data-icon="search">Поиск</button>
+<button data-view="library" data-icon="library">Коллекция</button>
+</nav>
+</footer>
+<dialog id="sheet">
+<div class="heading"><h2 id="sheetTitle"></h2><button class="icon" id="close" data-icon="close" aria-label="Закрыть"></button></div><div id="body"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>Для плеера ASIS включите JavaScript в настройках Safari.</noscript>
+</body>
+</html>
